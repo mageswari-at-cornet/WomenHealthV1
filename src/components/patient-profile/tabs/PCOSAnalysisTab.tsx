@@ -122,13 +122,13 @@ export function PCOSAnalysisTab({ patient }: PCOSAnalysisTabProps) {
                     cx="50%"
                     cy="50%"
                     labelLine={true}
-                    label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                    label={({ name, percent }) => `${name}: ${((percent || 0) * 100).toFixed(0)}%`}
                     outerRadius={90}
                     fill="#8884d8"
                     dataKey="value"
                     stroke="none"
                   >
-                    {pieData.map((entry, index) => (
+                    {pieData.map((_entry, index) => (
                       <Cell 
                         key={`cell-${index}`} 
                         fill={COLORS[index % COLORS.length]}
@@ -296,72 +296,6 @@ export function PCOSAnalysisTab({ patient }: PCOSAnalysisTabProps) {
         </div>
       </div>
 
-    </div>
-  );
-}
-
-function CriteriaCard({ 
-  title, 
-  icon, 
-  present, 
-  details,
-  color
-}: { 
-  title: string; 
-  icon: React.ReactNode; 
-  present: boolean; 
-  details: string[];
-  color: string;
-}) {
-  return (
-    <div 
-      className={cn(
-        'rounded-xl p-5 border-2',
-        present 
-          ? 'bg-black/80' 
-          : 'bg-black/40 border-white/10'
-      )}
-      style={present ? { borderColor: color } : {}}
-    >
-      <div className="flex items-center gap-3 mb-4">
-        <div 
-          className={cn(
-            'p-2 rounded-lg',
-            present ? 'text-black font-bold' : 'bg-white/10 text-gray-500'
-          )}
-          style={present ? { backgroundColor: color } : {}}
-        >
-          {icon}
-        </div>
-        <h4 
-          className={cn(
-            'font-bold text-sm',
-            present ? 'text-white' : 'text-gray-500'
-          )}
-        >
-          {title}
-        </h4>
-        <span 
-          className={cn(
-            'ml-auto px-3 py-1 text-xs font-bold rounded-full',
-            present ? 'text-black' : 'bg-white/10 text-gray-500'
-          )}
-          style={present ? { backgroundColor: color } : {}}
-        >
-          {present ? 'PRESENT' : 'ABSENT'}
-        </span>
-      </div>
-      <ul className="space-y-2">
-        {details.map((detail, i) => (
-          <li key={i} className="text-sm text-gray-400 flex items-center gap-2">
-            <div 
-              className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: present ? color : 'rgba(255,255,255,0.2)' }}
-            />
-            {detail}
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

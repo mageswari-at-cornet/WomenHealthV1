@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FlaskConical, TrendingUp, AlertCircle, CheckCircle2, Calendar, Scan, X, ZoomIn, FileText } from 'lucide-react';
+import { FlaskConical, AlertCircle, CheckCircle2, Calendar, Scan, X, ZoomIn, FileText } from 'lucide-react';
 import { getLabResultsByPatientId } from '../../../data/mockData';
 import type { LabResult } from '../../../types';
 import { cn } from '../../../lib/utils';
@@ -98,8 +98,6 @@ export function LabResultsTab({ patientId }: LabResultsTabProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filteredResults.map((result, index) => {
             const statusInfo = getStatusInfo(result.status);
-            const isHigh = result.value > result.referenceRange.max;
-            const isLow = result.value < result.referenceRange.min;
             
             return (
               <motion.div

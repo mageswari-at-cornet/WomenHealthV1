@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Activity, Plus } from 'lucide-react';
 import { getSymptomsByPatientId } from '../../../data/mockData';
 import { cn } from '../../../lib/utils';
-import { motion } from 'framer-motion';
+
 
 interface SymptomsTabProps {
   patientId: string;
